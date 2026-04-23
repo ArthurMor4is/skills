@@ -1,0 +1,26 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - '**/SKILL.md'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install skills-ref
+
+      - name: Validate all skills
+        run: |
+          for skill_dir in */; do
+            [ -f "${skill_dir}SKILL.md" ] && skills-ref validate "./${skill_dir}"
+          done
