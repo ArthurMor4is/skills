@@ -22,5 +22,5 @@ jobs:
       - name: Validate all skills
         run: |
           for skill_dir in */; do
-            [ -f "${skill_dir}SKILL.md" ] && skills-ref validate "./${skill_dir}"
+            [ -f "${skill_dir}SKILL.md" ] && agentskills validate "./${skill_dir}"
           done
