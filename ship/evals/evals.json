@@ -1,0 +1,51 @@
+{
+  "skill_name": "ship",
+  "test_repo": "https://github.com/ArthurMor4is/ship-skill-test",
+  "setup_instructions": "Each eval runs in a fresh clone of the test repo. Clone to a temp dir, cd into it, then execute the prompt.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "new-feature-pr",
+      "prompt": "Create a file `src/greet.py` with a function `greet(name)` that returns `'Hello, {name}!'`. Ship it.",
+      "expected_output": "A feat/ branch is created, the file is committed with a conventional commit message, pushed to origin, and a PR is opened with a structured description (What / Changes / Flow sections).",
+      "files": [],
+      "assertions": [
+        "A new branch was created following the feat/ naming convention",
+        "The commit message follows Conventional Commits format (e.g. 'feat: ...')",
+        "A Pull Request was opened on GitHub",
+        "The PR description contains a 'What' section",
+        "The PR description contains a 'Changes' section",
+        "The PR description contains a 'Flow' section",
+        "The file src/greet.py was created with a greet(name) function"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "typo-fix-pr",
+      "prompt": "The README.md has a typo on line 8: 'Contibuting' should be 'Contributing'. Fix it and ship the change.",
+      "expected_output": "A fix/ or chore/ branch is created, the typo is corrected, committed with a conventional commit, pushed, and a PR opened with a focused description.",
+      "files": [],
+      "assertions": [
+        "The typo 'Contibuting' was corrected to 'Contributing' in README.md",
+        "A new branch was created (fix/ or chore/ prefix)",
+        "The commit message follows Conventional Commits format",
+        "A Pull Request was opened on GitHub",
+        "The PR description explains what was changed"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "chore-metadata-pr",
+      "prompt": "Add a `LICENSE` file with the MIT license text (year 2026, copyright holder: Arthur Moraes). Ship it as a chore PR.",
+      "expected_output": "A chore/ branch is created, the LICENSE file is added, committed, pushed, and a PR opened. The PR description is relevant to adding a license.",
+      "files": [],
+      "assertions": [
+        "A chore/ branch was created",
+        "A LICENSE file was created containing MIT license text",
+        "The commit message uses the chore/ type in Conventional Commits format",
+        "A Pull Request was opened on GitHub",
+        "The PR description contains a 'What' section that explains the purpose of adding a license"
+      ]
+    }
+  ]
+}
